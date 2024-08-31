@@ -13,9 +13,14 @@ AS3 は型があるが、AS1 は型がない(自動で切り替わるコンテ�
 
 分岐命令のオフセットが、当然命令長の問題で AS3 => AS1 で変化するので、そこは再計算。
 
+# 命令毎
 
 ## setproperty
 
 => SetVariable
 
+## callpropvoid
 
+###  callpropvoid kind:9(Multiname),name=gotoAndPlay nArgs=1
+
+=>  GotoFrame2(Code:0x9F) (Reserved)=0 SceneBiasFlag=0 PlayFlag=1
