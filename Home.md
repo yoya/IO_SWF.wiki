@@ -33,7 +33,9 @@ composer でも既存の include_dir でも動作します。
 
 - [[swfrebuild.php]] (分解してそのまま元に戻すだけ)
 
-# バイナリ資料
+# 資料
+
+- [[ActionScript]]
 
 - https://www.slideshare.net/yoyayoya1/how-to-read-swf
 - http://pwiki.awm.jp/~yoya/?Flash/SWF
