@@ -19,7 +19,7 @@ AS3 は型があるが、AS1 は型がない(自動で切り替わるコンテ�
 
 => SetVariable
 
-動作は変わらない。const だと initproperty が使われがち。
+initproperty と setproperty は動作は同じ。const だと initproperty が使われがち。
 
 ## callpropvoid
 
