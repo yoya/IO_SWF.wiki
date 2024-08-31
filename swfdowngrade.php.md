@@ -39,4 +39,4 @@ SWF Version:4  Check Version:4
 
 # その他
 
-- [[swfdowngrade.php/ActionScript]]
+- [[ActionScript]]
