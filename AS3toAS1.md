@@ -23,6 +23,15 @@ initproperty と setproperty は動作は同じ。const だと initproperty が�
 
 ## callpropvoid
 
-###  callpropvoid kind:9(Multiname),name=gotoAndPlay nArgs=1
+###  gotoAndPlay
+
+callpropvoid kind:9(Multiname),name=gotoAndPlay nArgs=1
 
 =>  GotoFrame2(Code:0x9F) (Reserved)=0 SceneBiasFlag=0 PlayFlag=1
+
+
+### navigateToURL
+
+=> GetURL
+
+https://stackoverflow.com/questions/15580069/geturl-in-as3-how-to
