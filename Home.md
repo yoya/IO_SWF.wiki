@@ -19,7 +19,7 @@ composer でも既存の include_dir でも動作します。
 % cp -r IO_Bit/IO <PHP_INCLUDE_DIR>/.
 % git clone git@github.com:yoya/IO_SWF.git
 % cp -r IO_Bit/IO <PHP_INCLUDE_DIR>/.
-% php sample/swfdump -f test.swf
+% php sample/swfdump.php -f test.swf
 ```
 
 # 機能
