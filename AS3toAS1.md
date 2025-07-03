@@ -21,6 +21,10 @@ AS3 は型があるが、AS1 は型がない(自動で切り替わるコンテ�
 
 initproperty と setproperty は動作は同じ。const だと initproperty が使われがち。
 
+## getlex
+
+=> 本来は findpropstict + getproperty だが、tellTarget 的な意味合いで使うようだ。
+
 ## callpropvoid
 
 ###  gotoAndPlay
