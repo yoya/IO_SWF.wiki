@@ -2,7 +2,4 @@
 
 # AS3 => AS1 conversion
 
-## setproperty
-
-=> SetVariable
-
+このページの内容は [[AS3toAS1]] に移しました。

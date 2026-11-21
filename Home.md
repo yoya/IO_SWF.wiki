@@ -1,50 +1,52 @@
 Welcome to the IO_SWF wiki!
-Flash の実行バイナリ、SWF ファイルの情報要素を表示したり、一部を書き換える事ができるツールです。
+
+IO_SWF は、Flash の SWF ファイルを PHP で解釈・編集するライブラリです。
+タグ単位で SWF を分解して中身を表示し、一部を書き換えて SWF に戻せます。
+主な対象は Flash Lite 1.x/2.x で、新しい SWF を古いバージョンに変換する機能 ([[swfdowngrade.php]]) もあります。
 
 # 使い方
 
-composer でも既存の include_dir でも動作します。
+composer でも、PHP の include_path に置いても動きます。ビット単位の読み書きに [IO_Bit](https://github.com/yoya/IO_Bit) を使います。
 
-## composer 方式
+## composer
 
 ```
 % composer require yoya/io_swf
 % php vendor/yoya/io_swf/sample/swfdump.php -f test.swf
 ```
 
-## PHP include_dir 方式
+## include_path
 
 ```
-% git clone git@github.com:yoya/IO_Bit.git
+% git clone https://github.com/yoya/IO_Bit.git
 % cp -r IO_Bit/IO <PHP_INCLUDE_DIR>/.
-% git clone git@github.com:yoya/IO_SWF.git
-% cp -r IO_Bit/IO <PHP_INCLUDE_DIR>/.
-% php sample/swfdump.php -f test.swf
+% git clone https://github.com/yoya/IO_SWF.git
+% cp -r IO_SWF/IO <PHP_INCLUDE_DIR>/.
+% php IO_SWF/sample/swfdump.php -f test.swf
 ```
 
-# 機能
+# ページ一覧
 
-- [[swfheader.php]] SWFヘッダ情報表示
-- [[swfdump.php]] SWF内部情報表示
-- [[swfextract.php]] コンテンツ抽出
-- [[swfdowngrade.php]] 古いバージョンに変換
+| ページ | 内容 |
+|---|---|
+| [[設計|Design]] | クラス構成、遅延解釈、parse / build の規則、オプション |
+| [[対応タグ|Tags]] | タグ表 (解釈するタグ、SWF バージョン、downgrade での扱い) |
+| [[ライブラリとして使う|API]] | PHP から使うときのコード例と、`IO_SWF_Editor` の関数一覧 |
+| [[サンプル一覧|Samples]] | `sample/` の全スクリプトの使い方 |
+| [[swfdowngrade.php]] | SWF のバージョンを下げる (AS3 → AS1 変換を含む) |
+| [[AS3toAS1]] | AS3 (DoABC) → AS1 (DoAction) 変換器の仕組みと対応範囲 |
+| [[ActionScript]] | AS1 のアクション表と AVM2 命令の対応状況 |
+| [[既知の制限|Known-Issues]] | 未対応の機能と、分かっている問題 |
 
-# テスト用
+# よく使うもの
 
-- [[swfrebuild.php]] (分解してそのまま元に戻すだけ)
+- `sample/swfdump.php` タグ構造をすべて表示する
+- `sample/swfextract.php` 画像・音声を取り出す
+- `sample/swfdowngrade.php` SWF のバージョンを下げる
+- `sample/swfrebuild.php` 全タグを作り直す (parse / build の確認用)
 
 # 資料
 
-- [[ActionScript]]
-
 - https://www.slideshare.net/yoyayoya1/how-to-read-swf
 - http://pwiki.awm.jp/~yoya/?Flash/SWF
-
-# 設計
-
-- Header と Tag リストの状態で管理
-  - 必要に応じて Tag の情報要素を分解、元のバイナリも保存しておく
-  - 情報要素を編集した場合は、元のバイナリを削除する事にする
-  - SWF バイナリを再構築する際、
-     - Tag の元のバイナリがあればそれを使う
-     - 元のバイナリがない場合は、情報要素から Tag のバイナリを再構築する
+- SWF File Format Specification v19: https://yoya.github.io/Flash/Adobe%2Fswf-file-format-spec-v19.pdf
