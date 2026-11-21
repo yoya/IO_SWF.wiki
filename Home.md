@@ -29,14 +29,14 @@ composer でも、PHP の include_path に置いても動きます。ビット�
 
 | ページ | 内容 |
 |---|---|
-| [設計](Design) | クラス構成、遅延解釈、parse / build の規則、オプション |
-| [対応タグ](Tags) | タグ表 (解釈するタグ、SWF バージョン、downgrade での扱い) |
-| [ライブラリとして使う](API) | PHP から使うときのコード例と、`IO_SWF_Editor` の関数一覧 |
-| [サンプル一覧](Samples) | `sample/` の全スクリプトの使い方 |
+| [設計](https://github.com/yoya/IO_SWF/wiki/Design) | クラス構成、遅延解釈、parse / build の規則、オプション |
+| [対応タグ](https://github.com/yoya/IO_SWF/wiki/Tags) | タグ表 (解釈するタグ、SWF バージョン、downgrade での扱い) |
+| [ライブラリとして使う](https://github.com/yoya/IO_SWF/wiki/API) | PHP から使うときのコード例と、`IO_SWF_Editor` の関数一覧 |
+| [サンプル一覧](https://github.com/yoya/IO_SWF/wiki/Samples) | `sample/` の全スクリプトの使い方 |
 | [[swfdowngrade.php]] | SWF のバージョンを下げる (AS3 → AS1 変換を含む) |
 | [[AS3toAS1]] | AS3 (DoABC) → AS1 (DoAction) 変換器の仕組みと対応範囲 |
 | [[ActionScript]] | AS1 のアクション表と AVM2 命令の対応状況 |
-| [既知の制限](Known-Issues) | 未対応の機能と、分かっている問題 |
+| [既知の制限](https://github.com/yoya/IO_SWF/wiki/Known-Issues) | 未対応の機能と、分かっている問題 |
 
 # よく使うもの
 

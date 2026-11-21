@@ -7,7 +7,7 @@
 | クラス | ファイル | 役割 |
 |---|---|---|
 | `IO_SWF` | `IO/SWF.php` | SWF 全体。ヘッダとタグ列の parse / build / dump |
-| `IO_SWF_Editor` | `IO/SWF/Editor.php` | `IO_SWF` を継承。差し替え・抽出・downgrade などの編集機能 ([ライブラリとして使う](API)) |
+| `IO_SWF_Editor` | `IO/SWF/Editor.php` | `IO_SWF` を継承。差し替え・抽出・downgrade などの編集機能 ([ライブラリとして使う](https://github.com/yoya/IO_SWF/wiki/API)) |
 | `IO_SWF_Tag` | `IO/SWF/Tag.php` | タグ 1 個。タグコードと中身のバイト列を持つ。タグ表 `$tagMap` もここにある |
 | `IO_SWF_Tag_*` | `IO/SWF/Tag/*.php` | タグの中身の解釈。`parseContent` / `buildContent` / `dumpContent` を実装する (`IO_SWF_Tag_Base`) |
 | `IO_SWF_Type_*` | `IO/SWF/Type/*.php` | タグの中のレコード (RECT, MATRIX, SHAPE, FILLSTYLE, BUTTONRECORD, アクション列など)。static の `parse` / `build` / `string` |
