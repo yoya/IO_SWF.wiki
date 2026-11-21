@@ -59,7 +59,8 @@ Web 版は `www/swftov4.php` です (アップロードした SWF を SWF4 に�
 1. ヘッダのバージョンを `-v` の値にする。
 2. 元が SWF9 以降で、`-l` が 8 以下なら、AS3 (DoABC) を AS1 (DoAction) に変換する (下記)。
 3. タグをバージョンに合わせて置き換える、または削除する (下記)。DefineSprite の中も同じように処理する。
-4. FileAttributes は、SWF9 未満なら ActionScript3 のフラグを、SWF10 未満なら UseDirectBlit / UseGPU / HasMetadata のフラグを落とす。
+4. SWF5 以下にするときは、PlaceObject2/3 の ClipActions を SWF5 の形 (イベントフラグ 16 ビット) に作り直す。SWF6 で増えたイベントだけのハンドラは捨てる。SWF4 には ClipActions が無いので、すべて捨てる。
+5. FileAttributes は、SWF9 未満なら ActionScript3 のフラグを、SWF10 未満なら UseDirectBlit / UseGPU / HasMetadata のフラグを落とす。
 
 ## タグの置き換え
 
@@ -85,9 +86,9 @@ Web 版は `www/swftov4.php` です (アップロードした SWF を SWF4 に�
 
 ## AS3 (DoABC) → AS1 (DoAction)
 
-SymbolClass タグにある「キャラクタ ID → クラス名」の対応表から、各ムービークリップ (ID 0 はメインタイムライン) のクラスを探します。
+SymbolClass タグにある「キャラクタ ID → クラス名」の対応表から、各ムービークリップ (ID 0 はメインタイムライン) のクラスを、それまでのすべての DoABC からパッケージ名も合わせて探します。
 クラスの `frameN` という名前のメソッドが、フレーム N のスクリプトです (Animate の出力の形)。
-それを AS1 に変換し、対応するタイムラインのフレーム N の位置に DoAction として挿入します。
+それを AS1 に変換し、対応するタイムラインのフレーム N の終わり (N 個目の ShowFrame の直前) に DoAction として挿入します。
 
 ![image](https://user-images.githubusercontent.com/26040/76855843-509b6b00-6895-11ea-8f53-6e621019681e.png)
 
@@ -102,7 +103,7 @@ AS1 にはイベントリスナーが無いので、メインタイムライン�
 - 対象のムービークリップを、見た目と当たり判定の全状態に使う DefineButton2 を作り、対象の配置 (PlaceObject) をそのボタンに差し替えます。
 - ハンドラのメソッドを AS1 に変換して、ボタンのアクションにします。ハンドラの `this` はメインタイムラインとして、絶対パス (`/:x`、`/a/b`) で表します。
 - 条件は「押した瞬間 + Enter キー」と「5 キー」の 2 つです (携帯電話のキー操作のため)。
-- `MouseEvent.CLICK` 以外のイベントと、シンボルのクラスの中での登録は、警告を出して捨てます。
+- `MouseEvent.CLICK` 以外のイベントと、シンボルのクラスの中での登録は変換できません。strict なら例外、`-S` なら警告を出して捨てます。
 - SWF4 ではボタンをインスタンス名で操作できないので、対象をほかのスクリプトから参照していると動かなくなります。
 
 設計の詳細はリポジトリの `doc/addEventListenerButton-plan.md` にあります。

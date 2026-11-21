@@ -87,7 +87,7 @@ SWF4 で再評価もできない `dup` / `swap` は変換できません (strict
 | `if` / `while` / `for` (14 種類の比較分岐、`iftrue` / `iffalse`、`jump`) | If / Jump |
 | `return` | End (ボタンのハンドラでは末尾への Jump) |
 
-何もしない命令: `label`、`popscope`、`pushscope`、`coerce`、`coerce_a`、`convert_d`、`convert_b`、`kill`。
+何もしない命令: `label`、`popscope`、`pushscope`、`coerce`、`coerce_a`、`convert_d`、`convert_b`、`kill`、`nop`、デバッグ情報 (`debug`、`debugline`、`debugfile`、`bkpt`、`bkptline`、`timestamp`)。
 
 ### 表示プロパティ
 
