@@ -1,0 +1,33 @@
+[[Home]] > [[変更履歴|Releases]]
+
+# 変更履歴
+
+各版の詳しい内容は [GitHub のリリース](https://github.com/yoya/IO_SWF/releases) にあります。composer では `composer require yoya/io_swf:^4.3` で入ります。
+
+## [v4.3.2](https://github.com/yoya/IO_SWF/releases/tag/v4.3.2) (2026-11-23)
+
+ABC (AS3) の解析と swfdowngrade の修正。
+
+- AVM2 の命令表を全命令に揃え、Vector の型名 (TypeName) を読むようにしました。解析が途中で止まっていた AS3 の SWF の多くを変換できます ([[ActionScript]])。
+- Animate が出力する PlaceObject3 (ClassName の条件、省かれた BitmapCache) を読めるようにしました。
+- swfdowngrade:
+  - SWF6 以降の ClipActions を SWF5 以下の形に作り直します。
+  - クラスをすべての DoABC から探し、変換した DoAction をフレームの終わりに入れます。
+  - 分岐やループをまたぐローカル変数を一時変数に保存します。
+- 互換性: strict のとき、変換できない addEventListener とコードの外へ飛ぶ分岐は例外になります ([[swfdowngrade.php]])。
+
+## [v4.3.1](https://github.com/yoya/IO_SWF/releases/tag/v4.3.1) (2026-11-21)
+
+swfdowngrade の AS3 → SWF4 変換の作り直し。
+
+- 変換器を作り直し、`addEventListener(MouseEvent.CLICK, …)` のボタン化と表示プロパティの変換に対応しました ([[AS3toAS1]])。
+- 形式が壊れる parse / build の不具合を直し、未実装だった 27 タグに対応しました ([対応タグ](https://github.com/yoya/IO_SWF/wiki/Tags))。
+- 互換性: `swfdowngrade` の既定が Shape の state ビットを最適化する設定になりました (元を保つには `-p`)。変換できない AS3 は strict (既定) で例外になります。
+
+## [v4.3.0](https://github.com/yoya/IO_SWF/releases/tag/v4.3.0) (2026-11-16)
+
+swfdowngrade の改善と parse / build の対称性の修正。AS3 変換に問題が残っているので、v4.3.1 以降を使ってください。
+
+## [v4.1.6](https://github.com/yoya/IO_SWF/releases/tag/v4.1.6) (2025-07-03)
+
+swfdowngrade がおおむね動くようになった版。MovieClip の処理は不完全です。
