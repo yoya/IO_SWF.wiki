@@ -37,7 +37,7 @@ composer でも、PHP の include_path に置いても動きます。ビット�
 | [[AS3toAS1]] | AS3 (DoABC) → AS1 (DoAction) 変換器の仕組みと対応範囲 |
 | [[ActionScript]] | AS1 のアクション表と AVM2 命令の対応状況 |
 | [既知の制限](https://github.com/yoya/IO_SWF/wiki/Known-Issues) | 未対応の機能と、分かっている問題 |
-| [変更履歴](https://github.com/yoya/IO_SWF/wiki/Releases) | 各版の主な変更 (最新は v4.3.2) |
+| [変更履歴](https://github.com/yoya/IO_SWF/wiki/Releases) | 各版の主な変更 (最新は v5.0.0) |
 
 # よく使うもの
 

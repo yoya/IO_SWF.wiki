@@ -2,7 +2,17 @@
 
 # 変更履歴
 
-各版の詳しい内容は [GitHub のリリース](https://github.com/yoya/IO_SWF/releases) にあります。composer では `composer require yoya/io_swf:^4.3` で入ります。
+各版の詳しい内容は [GitHub のリリース](https://github.com/yoya/IO_SWF/releases) にあります。composer では `composer require yoya/io_swf:^5.0` で入ります。
+
+## [v5.0.0](https://github.com/yoya/IO_SWF/releases/tag/v5.0.0) (2026-11-27)
+
+図形・アクションの作り直しと Editor の編集機能の不具合修正。IO_Bit 4.x に対応。
+
+- Shape の作り直しで、省いた StyleChangeRecord の 1 ビットが残って以降がずれていたのを直しました。
+- DoAction の分岐の飛び先を、作り直した後の命令の長さから計算します (`replaceActionStrings` などで文字列の長さが変わっても壊れません)。
+- Editor: `replaceMovieClip`、`getMovieClip` / `purgeUselessContents` / `selectByCIDs` (PlaceObject3 と morph のビットマップ塗りの参照)、`getSoundData`、`grepMovieClip`、`setActionVariables`、`swfactioneditor.php` を直しました。
+- 回帰テスト `php tests/run.php` を追加しました。
+- 互換性: ActionPush の Double の値が正しい値に変わります。`replaceMovieClip` は付け替え表に無い ID をそのまま残します。
 
 ## [v4.3.2](https://github.com/yoya/IO_SWF/releases/tag/v4.3.2) (2026-11-23)
 
