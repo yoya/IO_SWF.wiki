@@ -51,6 +51,7 @@ DefineSprite の中のタグ列は `tag->_controlTags` に、同じ形の `IO_SW
   ただし、タグヘッダが必要以上に長い形式で書かれていた場合は短い形式に詰めるので、ファイルは短くなることがあります (中身は同じです)。
 - `parseAllTagContent()` で全タグを解釈してから作り直しても、`swfdump.php` で見える情報は変わりません。
 - 確認には `sample/swfrebuild.php` (全タグを作り直す) と `sample/swfdiff.php` を使います。
+- 回帰テストは `php tests/run.php` です (合成した小さな SWF で parse / build / 編集の結果を確かめます。失敗すると終了コード 1)。
 
 ## 対応フォーマット
 
