@@ -4,6 +4,10 @@
 
 各版の詳しい内容は [GitHub のリリース](https://github.com/yoya/IO_SWF/releases) にあります。composer では `composer require yoya/io_swf:^5.0` で入ります。
 
+## [v5.1.1](https://github.com/yoya/IO_SWF/releases/tag/v5.1.1) (2026-11-27)
+
+ABC の double の定数 (d64) を、仕様どおり little-endian で読むようにしました。定数表の double と、AS3 → AS1 変換の `pushdouble` の値が正しくなります。
+
 ## [v5.1.0](https://github.com/yoya/IO_SWF/releases/tag/v5.1.0) (2026-11-27)
 
 v5.0.0 で残っていた不具合の修正。
