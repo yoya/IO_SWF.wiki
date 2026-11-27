@@ -35,7 +35,7 @@ SWF を出力するものは、結果を標準出力に書くのでリダイレ�
 | `swfgetvideodata.php` | `-f <swf> -i <ID> [-o <offset>] [-n <frames>] [-c] [-a]` | 動画 (VP6 など) を取り出す。`-c` 色だけ、`-a` アルファだけ |
 | `swfgettagdata.php` | `<swf> <ID>` | ID の定義タグをタグのバイト列のまま出力する |
 | `swfgetmovieclip.php` | `<swf> <path>` | ムービークリップ (インスタンス名のパスか ID) だけを取り出した SWF を出力する |
-| `swfselectbycids.php` | `<swf> <ID> [<ID2> ...]` | 指定した ID と、それが参照するものだけを残した SWF を出力する |
+| `swfselectbycids.php` | `<swf> <ID> [<ID2> ...]` | 指定した ID と、それを参照するタグだけを残した SWF を出力する |
 | `swfgeteditstring.php` | `<swf> <ID または変数名>` | テキストフィールドの初期文字列 |
 
 ## 書き換え

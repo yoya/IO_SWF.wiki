@@ -62,11 +62,11 @@ ID はキャラクタ ID です。`setCharacterId()` は parse の直後 (どの
 
 | 関数 | 内容 |
 |---|---|
-| `setCharacterId()` | 定義タグに `characterId` を付ける |
-| `setReferenceId()` | 配置・ボタン・図形などが参照する ID を `referenceId` に付ける |
+| `setCharacterId()` | 定義タグ (DefineButton / DefineButton2 と、それに付く DefineButtonSound / DefineButtonCxform を含む) に `characterId` を付ける |
+| `setReferenceId()` | 配置・ボタンのレコード・DefineEditText のフォント・図形のビットマップ塗りなどが参照する ID を `referenceId` に付ける |
 | `getTagByCharacterId($id)` | ID の定義タグを返す |
 | `getTagsByReferenceId($id)` | ID を参照しているタグの一覧を返す |
-| `selectByCIDs($cids)` | 指定した ID と、それが参照するものだけを残した SWF を返す |
+| `selectByCIDs($cids)` | 指定した ID と、それを参照するタグだけを残した SWF を返す (元の Editor は変えない) |
 | `purgeUselessContents()` | どこからも参照されていない定義タグを削除する |
 
 ### タグの中身

@@ -4,6 +4,16 @@
 
 各版の詳しい内容は [GitHub のリリース](https://github.com/yoya/IO_SWF/releases) にあります。composer では `composer require yoya/io_swf:^5.0` で入ります。
 
+## [v5.1.0](https://github.com/yoya/IO_SWF/releases/tag/v5.1.0) (2026-11-27)
+
+v5.0.0 で残っていた不具合の修正。
+
+- グリフが 0 個の DefineFont2/3 で CodeTableOffset とレイアウトが落ちていたのを直しました。
+- `selectByCIDs`: 元の Editor を書き換えず、スプライトの中の選ばれなかったキャラクタの配置を落とします。
+- 参照の追跡で、DefineEditText のフォントと DefineButton のレコードをたどり、DefineButton をキャラクタとして扱います。
+- サンプル: `swfdowngrade.php` の `-f` 必須の検査、`swfdiff.php` の xdiff 無しの扱いなど。
+- PHP 8.5 の警告を直し、composer.json の PHP の要件を 7.0.15 以降にしました。
+
 ## [v5.0.0](https://github.com/yoya/IO_SWF/releases/tag/v5.0.0) (2026-11-27)
 
 図形・アクションの作り直しと Editor の編集機能の不具合修正。IO_Bit 4.x に対応。
