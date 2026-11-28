@@ -40,6 +40,18 @@ PHP 7.0.15 以降 (7.1 系は 7.1.1 以降) で動きます。composer でも、
 | [変更履歴](https://github.com/yoya/IO_SWF/wiki/Releases) | 各版の主な変更 (最新は v5.1.1) |
 | [SWF 形式](https://github.com/yoya/IO_SWF/wiki/Format) | SWF の構造の解説 (入門から実務まで、図付き) |
 
+# 関連ライブラリ
+
+| ライブラリ | 関係 |
+|---|---|
+| [IO_Bit](https://github.com/yoya/IO_Bit/wiki) | バイト・ビット単位で読み書きする土台のライブラリ |
+| [IO_FLV](https://github.com/yoya/IO_FLV/wiki) | 同じ Flash の動画形式 |
+| [IO_VP6](https://github.com/yoya/IO_VP6/wiki) | SWF の動画に使われるコーデックの 1 つ |
+| [IO_Zlib](https://github.com/yoya/IO_Zlib/wiki) | CWS 形式の SWF は本体が zlib で圧縮されている |
+| [IO_JPEG](https://github.com/yoya/IO_JPEG/wiki) | DefineBitsJPEG 系のタグに JPEG が入る |
+
+IO_* の全体は [IO_Bit の Wiki](https://github.com/yoya/IO_Bit/wiki) の一覧にあります。
+
 # よく使うもの
 
 - `sample/swfdump.php` タグ構造をすべて表示する
