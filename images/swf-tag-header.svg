@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 380" width="780" height="380" font-family="sans-serif" font-size="12">
+  <rect width="780" height="380" fill="#fff"/>
+  <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+  <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">タグヘッダ (RECORDHEADER) の配置</text>
+  <text x="20" y="54" font-weight="bold" fill="#333">1. ファイルの 2 バイトをリトルエンディアンの 16 ビット整数として読む (sample.swf の DefineShape3)</text>
+  <g stroke="#333">
+    <rect x="20" y="64" width="80" height="40" fill="#fff6cc"/>
+    <rect x="100" y="64" width="80" height="40" fill="#fff6cc"/>
+    <rect x="260" y="64" width="160" height="40" fill="#e2f2ff"/>
+  </g>
+  <g fill="#222" text-anchor="middle" font-family="monospace">
+    <text x="60" y="89">24</text><text x="140" y="89">08</text><text x="340" y="89">0x0824</text>
+  </g>
+  <line x1="182" y1="84" x2="256" y2="84" stroke="#333" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="440" y="89" fill="#333">下位バイト 24 が先、上位バイト 08 が後</text>
+  <text x="20" y="140" font-weight="bold" fill="#333">2. 16 ビットの上位 10 ビットがタグコード、下位 6 ビットが長さ</text>
+  <g stroke="#333">
+    <rect x="20"  y="150" width="400" height="44" fill="#ffe2e2"/>
+    <rect x="420" y="150" width="240" height="44" fill="#eadcff"/>
+  </g>
+  <g fill="#222" text-anchor="middle">
+    <text x="220" y="168">タグコード (10 ビット)</text><text x="220" y="186" font-family="monospace">0 0 0 0 1 0 0 0 0 0 → 32</text>
+    <text x="540" y="168">長さ (6 ビット)</text><text x="540" y="186" font-family="monospace">1 0 0 1 0 0 → 36</text>
+  </g>
+  <g fill="#666" font-size="11" text-anchor="middle">
+    <text x="220" y="210">ビット 15〜6</text><text x="540" y="210">ビット 5〜0</text>
+  </g>
+  <text x="20" y="232" fill="#333">→ DefineShape3 (32)、中身 36 バイト。長さはタグヘッダを含まない</text>
+  <text x="20" y="268" font-weight="bold" fill="#333">3. 長い形式: 長さの 6 ビットが 0x3F (63) なら、続く 4 バイトが本当の長さ</text>
+  <g stroke="#333">
+    <rect x="20"  y="278" width="160" height="44" fill="#ffe2e2"/>
+    <rect x="180" y="278" width="320" height="44" fill="#eadcff"/>
+    <rect x="500" y="278" width="200" height="44" fill="#fafafa" stroke-dasharray="4 3"/>
+  </g>
+  <g fill="#222" text-anchor="middle">
+    <text x="100" y="296">コード + 0x3F</text><text x="100" y="314">(2 バイト)</text>
+    <text x="340" y="296">長さ (UI32、リトルエンディアン)</text><text x="340" y="314">(4 バイト)</text>
+    <text x="600" y="306">中身</text>
+  </g>
+  <text x="20" y="346" fill="#333">中身が 62 バイト以下なら短い形式、63 バイト以上なら長い形式。短く書ける長さを長い形式で書いてもよく、</text>
+  <text x="20" y="364" fill="#333">DefineBits 系 (6、20、21、35、36、90) と SoundStreamBlock (19) は、仕様で常に長い形式と決まっている</text>
+</svg>
