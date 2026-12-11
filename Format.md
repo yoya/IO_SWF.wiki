@@ -334,6 +334,21 @@ SWF は、Flash Player の脆弱性を突く攻撃に長く使われました。
 
 詳しくは [既知の制限](https://github.com/yoya/IO_SWF/wiki/Known-Issues) と [[設計|Design]] の「対応フォーマット」にあります。
 
+## DefineSprite のフレーム数とルートのフレーム数
+
+`sprite.swf` のルートは 2 フレームだが、character ID 4 の DefineSprite は 3 フレームを宣言している。DefineSprite の中にある ShowFrame はそのスプライトの制御タグ列を区切る。ファイル内の ShowFrame を再帰的に数えても、ルートの FrameCount とは一致しない。
+
+第 1 ルートフレームでは ID 4 を depth 1 に置く。次のフレームでは同じ depth に Move フラグ付きの PlaceObject2 を使い、character ID を再指定せず matrix を更新する。ID は辞書に登録した定義、depth はタイムライン上の配置先。同じ ID で複数のインスタンスを置けるのは、この二つの番号が別だからである。
+
+```mermaid
+flowchart TD
+A["辞書の ID 4"] --> B["子タイムライン 3 フレーム"]
+A --> C["ルートの depth 1 に配置"]
+C --> D["ルート第 2 フレームで matrix 更新"]
+```
+
+[テストデータ生成コード](https://github.com/yoya/IO_SWF/blob/master/tests/data/make.php) · [テストの期待値](https://github.com/yoya/IO_SWF/blob/master/tests/run.php)
+
 ## 仕様
 
 - [SWF File Format Specification Version 19](https://yoya.github.io/Flash/Adobe%2Fswf-file-format-spec-v19.pdf) (Adobe、2012 年。タグとレコードの全フィールドはここ)
