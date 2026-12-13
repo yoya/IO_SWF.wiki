@@ -336,9 +336,9 @@ SWF は、Flash Player の脆弱性を突く攻撃に長く使われました。
 
 ## DefineSprite のフレーム数とルートのフレーム数
 
-`sprite.swf` のルートは 2 フレームだが、character ID 4 の DefineSprite は 3 フレームを宣言している。DefineSprite の中にある ShowFrame はそのスプライトの制御タグ列を区切る。ファイル内の ShowFrame を再帰的に数えても、ルートの FrameCount とは一致しない。
+`sprite.swf` のルートは 2 フレームですが、character ID 4 の DefineSprite は 3 フレームを宣言しています。DefineSprite の中の ShowFrame は、そのスプライト自身の制御タグの列を区切るものです。そのため、ファイルの中の ShowFrame を入れ子まで含めて数えても、ルートの FrameCount とは合いません。
 
-第 1 ルートフレームでは ID 4 を depth 1 に置く。次のフレームでは同じ depth に Move フラグ付きの PlaceObject2 を使い、character ID を再指定せず matrix を更新する。ID は辞書に登録した定義、depth はタイムライン上の配置先。同じ ID で複数のインスタンスを置けるのは、この二つの番号が別だからである。
+ルートの 1 フレーム目では ID 4 を depth 1 に置きます。2 フレーム目では同じ depth に Move フラグ付きの PlaceObject2 を使い、character ID を指定し直さずに matrix だけを変えます。ID は辞書に登録した定義の番号、depth はタイムラインの上の置き場所の番号です。この 2 つが別の番号なので、同じ ID のインスタンスをいくつも置けます。
 
 ```mermaid
 flowchart TD
