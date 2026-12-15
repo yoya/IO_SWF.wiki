@@ -296,7 +296,7 @@ IO_SWF では `IO_SWF_Tag` の `code` がタグコード、`content` が中身�
 | 90 | `5A` | DefineBitsJPEG4 | 定義 | 10 | DefineBitsJPEG3 にデブロッキングの値を足したもの | 解釈する |
 | 91 | `5B` | DefineFont4 | 定義 | 10 | CFF (OpenType) のフォントをそのまま入れる | 解釈する |
 | 92 | `5C` | (未使用) | | | 仕様にも Ruffle・swftools にも名前が無い | 生のまま (名前なし) |
-| 93 | `5D` | EnableTelemetry | 制御 | (記載なし) | テレメトリ (実行時のプロファイル情報の送信) の詳しい機能を許す。パスワードは SHA-256 | 生のまま (名前なし) |
+| 93 | `5D` | EnableTelemetry | 制御 | (記載なし) | テレメトリ (実行時のプロファイル情報の送信) の詳しい機能を許す。パスワードは SHA-256 | 生のまま (名前だけ) |
 | 94 | `5E` | (仕様に無し) | | | 実装での名前 (Ruffle: PlaceObject4) | 生のまま (名前なし) |
 | 777 | `309` | (仕様に無し) | | | 実装での名前 (swftools: REFLEX) | 生のまま (名前だけ) |
 | 778 | `30A` | (仕様に無し) | | | 実装での名前 (swftools: GLYPHNAMES) | 生のまま (名前なし) |
@@ -436,9 +436,9 @@ AS3 (SWF 9 以降) のスクリプトは、DoAction ではなく DoABC に、ま
 | `27` | ActionStartDrag | 4 | なし | ドラッグを始める | 解釈する |
 | `28` | ActionEndDrag | 4 | なし | ドラッグを終える | 解釈する |
 | `29` | ActionStringLess | 4 | なし | 文字列が小さいか | 解釈する |
-| `2A` | ActionThrow | 7 | なし | 例外を投げる | Unknown と表示 |
-| `2B` | ActionCastOp | 7 | なし | 型の変換 (キャスト) | Unknown と表示 |
-| `2C` | ActionImplementsOp | 7 | なし | インタフェースの実装を宣言 | Unknown と表示 |
+| `2A` | ActionThrow | 7 | なし | 例外を投げる | 名前だけ |
+| `2B` | ActionCastOp | 7 | なし | 型の変換 (キャスト) | 名前だけ |
+| `2C` | ActionImplementsOp | 7 | なし | インタフェースの実装を宣言 | 名前だけ |
 | `30` | ActionRandomNumber | 4 | なし | 乱数 | 解釈する |
 | `31` | ActionMBStringLength | 4 | なし | 文字列の長さ (マルチバイト) | 解釈する |
 | `32` | ActionCharToAscii | 4 | なし | 文字を文字コードに | 解釈する |
@@ -478,13 +478,13 @@ AS3 (SWF 9 以降) のスクリプトは、DoAction ではなく DoABC に、ま
 | `60` | ActionBitAnd | 5 | なし | ビット積 | 解釈する |
 | `61` | ActionBitOr | 5 | なし | ビット和 | 解釈する |
 | `62` | ActionBitXor | 5 | なし | ビット排他的論理和 | 解釈する (表示名 BitXOr) |
-| `63` | ActionBitLShift | 5 | なし | 左シフト | 解釈する (表示名 BitShift) |
-| `64` | ActionBitRShift | 5 | なし | 符号付き右シフト | 解釈する (表示名 BitURShift) |
-| `65` | ActionBitURShift | 5 | なし | 符号なし右シフト | Unknown と表示 |
+| `63` | ActionBitLShift | 5 | なし | 左シフト | 解釈する |
+| `64` | ActionBitRShift | 5 | なし | 符号付き右シフト | 解釈する |
+| `65` | ActionBitURShift | 5 | なし | 符号なし右シフト | 名前だけ |
 | `66` | ActionStrictEquals | 6 | なし | 厳密に等しいか (===) | 解釈する |
 | `67` | ActionGreater | 6 | なし | 大きいか | 解釈する |
 | `68` | ActionStringGreater | 6 | なし | 文字列が大きいか | 解釈する |
-| `69` | ActionExtends | 7 | なし | クラスの継承を設定 | Unknown と表示 |
+| `69` | ActionExtends | 7 | なし | クラスの継承を設定 | 名前だけ |
 | `81` | ActionGotoFrame | 3 | Length 付き | フレーム番号へ移動 | 解釈する |
 | `83` | ActionGetURL | 3 | Length 付き | URL を開く (固定の文字列) | 解釈する |
 | `87` | ActionStoreRegister | 5 | Length 付き | スタックの先頭をレジスタに入れる | 解釈する |
@@ -494,7 +494,7 @@ AS3 (SWF 9 以降) のスクリプトは、DoAction ではなく DoABC に、ま
 | `8C` | ActionGoToLabel | 3 | Length 付き | ラベルのフレームへ移動 | 解釈する |
 | `8D` | ActionWaitForFrame2 | 4 | Length 付き | フレームが読み込まれるまで待つ (スタックで指定) | 解釈する |
 | `8E` | ActionDefineFunction2 | 7 | Length 付き | 関数の定義 (レジスタを使う形) | 解釈する |
-| `8F` | ActionTry | 7 | Length 付き | try/catch/finally | Unknown と表示 |
+| `8F` | ActionTry | 7 | Length 付き | try/catch/finally | 名前だけ (中身は `Data`) |
 | `94` | ActionWith | 5 | Length 付き | with | 解釈する |
 | `96` | ActionPush | 4 | Length 付き | 値をスタックに積む | 解釈する |
 | `99` | ActionJump | 4 | Length 付き | 無条件の分岐 | 解釈する |
@@ -612,9 +612,8 @@ IO_SWF は ZWS を読めないので、`tests/data` にも ZWS のファイル�
 
 `IO_SWF_Type_Action::$action_code_table` と仕様書を比べた結果です。
 
-- `64` を BitURShift と呼んでいます。仕様書では `64` は ActionBitRShift (符号付き)、`65` が ActionBitURShift (符号なし) です。IO_SWF の表に `65` はありません。
-- `63` を BitShift、`62` を BitXOr と呼んでいます (仕様書は BitLShift、BitXor)。
-- SWF 7 の `2A` Throw、`2B` CastOp、`2C` ImplementsOp、`69` Extends、`8F` Try が無く、`Unknown` と表示します。`8F` は Length があるので、読み飛ばしはできます。
+- `62` を BitXOr と呼んでいます (仕様書は BitXor)。
+- v5.1.2 までは、`63` を BitShift、`64` を BitURShift と呼び、`65` は表にありませんでした。仕様書では `64` が ActionBitRShift (符号付き)、`65` が ActionBitURShift (符号なし) です。SWF 7 の `2A` Throw、`2B` CastOp、`2C` ImplementsOp、`69` Extends、`8F` Try も無く、`Unknown` と表示していました。v5.1.3 で仕様書の名前に直しました。
 - 仕様書に無い `2D` FSCommand2 があります (Flash Lite の拡張)。
 
 ## 安全

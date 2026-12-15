@@ -4,6 +4,10 @@
 
 各版の詳しい内容は [GitHub のリリース](https://github.com/yoya/IO_SWF/releases) にあります。composer では `composer require yoya/io_swf:^5.0` で入ります。
 
+## [v5.1.3](https://github.com/yoya/IO_SWF/releases/tag/v5.1.3) (2026-12-15)
+
+アクションの名前を仕様に合わせました。`63` は BitLShift、`64` は BitRShift、`65` は BitURShift です。SWF 7 のアクション Throw、CastOp、ImplementsOp、Extends、Try と、EnableTelemetry (タグ 93) にも名前を付けました。Try と EnableTelemetry の中身は解釈せず、そのまま書き戻します。
+
 ## [v5.1.2](https://github.com/yoya/IO_SWF/releases/tag/v5.1.2) (2026-12-13)
 
 同じオブジェクトで別の SWF を読んだとき、前のタグと `IO_SWF_Editor` の状態 (`setCharacterId()`, `setReferenceId()` を済ませたかどうか) が残っていたのを直しました。
